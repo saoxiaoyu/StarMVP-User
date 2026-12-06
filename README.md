@@ -1,5 +1,11 @@
 # StarMVP User · 职涯星管家
 
+<p align="center">
+  <a href="docs/images/miniprogram-code.jpg"><img src="docs/images/miniprogram-code.jpg" alt="职涯星管家小程序码" width="240"></a>
+  <br>
+  微信扫一扫，打开小程序
+</p>
+
 面向校园社团成员的原生微信小程序。用户可以浏览活动、查看星辰积分榜、每日拾星签到，以及在个人中心查看积分记录和徽章。
 
 ## 运行截图
