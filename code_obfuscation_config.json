@@ -1,0 +1,70 @@
+{
+	"desc": "关于本文件的更多信息，请参考文档 代码加固开发者文档: https://developers.weixin.qq.com/miniprogram/dev/devtools/code_obfuscation.html",
+	"switch": true,
+	"configs": [
+		{
+			"path": "utils/props-registry.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/level.js",
+			"sub_switch": true
+		},
+		{
+			"path": "subpkg/login/email.js",
+			"sub_switch": true
+		},
+		{
+			"path": "subpkg/login/login.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/cloud.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/user-session.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/profile-data.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/permission.js",
+			"sub_switch": true
+		},
+		{
+			"path": "utils/checkin-panel.js",
+			"sub_switch": false
+		},
+		{
+			"path": "utils/badge-manager.js",
+			"sub_switch": false
+		},
+		{
+			"path": "utils/refresher.js",
+			"sub_switch": false
+		},
+		{
+			"path": "pages/activity/activity.js",
+			"sub_switch": false
+		},
+		{
+			"path": "pages/ladder/ladder.js",
+			"sub_switch": false
+		},
+		{
+			"path": "pages/profile/profile.js",
+			"sub_switch": false
+		},
+		{
+			"path": "subpkg/activity-detail/activity-detail.js",
+			"sub_switch": false
+		},
+		{
+			"path": "components/star-loading/index.js",
+			"sub_switch": false
+		}
+	]
+}
