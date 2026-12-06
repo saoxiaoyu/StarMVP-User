@@ -6,6 +6,10 @@
   微信扫一扫，打开小程序
 </p>
 
+<p align="center">
+  <strong>配套管理端 · <a href="https://github.com/saoxiaoyu/StarMVP-Admin">StarMVP-Admin</a></strong>
+</p>
+
 面向校园社团成员的原生微信小程序。用户可以浏览活动、查看星辰积分榜、每日拾星签到，以及在个人中心查看积分记录和徽章。
 
 ## 运行截图
