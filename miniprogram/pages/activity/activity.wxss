@@ -1,0 +1,91 @@
+@import "../../components/skeleton/skeleton.wxss";
+@import "../../styles/nav-bar.wxss";
+@import "../../styles/common.wxss";
+
+.startup-ad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.startup-ad-unit--loaded { pointer-events: auto; }
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.sk-activity-card {
+  border-radius: 32rpx;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.04);
+}
+
+.sk-cover-wrap {
+  width: 100%;
+  padding-bottom: 56.25%;
+  position: relative;
+  overflow: hidden;
+  background-color: #F1F5F9;
+}
+
+.sk-cover-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.sk-info-overlay {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%;
+  padding: 20rpx 24rpx 22rpx;
+  box-sizing: border-box;
+  z-index: 4;
+  display: flex; flex-direction: column; gap: 10rpx;
+  background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 100%);
+}
+
+.sk-title-bar {
+  height: 32rpx;
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  border-radius: 8rpx;
+}
+
+.sk-meta-bar {
+  display: flex; gap: 12rpx;
+}
+
+.sk-meta-seg {
+  height: 22rpx;
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6rpx;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sk-activity-card {
+    background: rgba(30, 30, 30, 0.7);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+  .sk-cover-wrap { background-color: #2D2D2D; }
+  .sk-title-bar { background-color: rgba(255, 255, 255, 0.12) !important; }
+  .sk-meta-seg { background-color: rgba(255, 255, 255, 0.08) !important; }
+  .empty-text { color: #666; }
+}
+
+.card-anim-wrap {
+  animation: cardSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cardSlideUp {
+  0% { transform: translateY(60rpx) scale(0.95); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}

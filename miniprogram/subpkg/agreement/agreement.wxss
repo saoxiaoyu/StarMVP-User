@@ -1,0 +1,92 @@
+@import "../../styles/nav-bar.wxss";
+page {
+  background-color: #F7F9FC;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #2D3748;
+}
+
+.page-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(7, 193, 96, 0.10), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(97, 201, 242, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 185, 0, 0.06), transparent 50%);
+  background-color: #F4F7F9;
+}
+
+.main-scroll {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.doc-wrapper {
+  padding: 40rpx 36rpx 80rpx;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px);
+  border-radius: 36rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.04),
+              inset 0 2rpx 0 rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.doc-card { padding: 64rpx 48rpx 56rpx; }
+.doc-header { text-align: center; margin-bottom: 56rpx; }
+.doc-title { font-size: 44rpx; font-weight: 800; color: #1A1A1A; letter-spacing: 6rpx; margin-bottom: 28rpx; }
+.doc-divider { width: 120rpx; height: 6rpx; background: linear-gradient(90deg, #07C160, #61C9F2); border-radius: 3rpx; margin: 0 auto 20rpx; }
+.doc-meta { font-size: 24rpx; color: #A0AEC0; letter-spacing: 2rpx; }
+.doc-body { line-height: 1.95; }
+.doc-section { margin-bottom: 48rpx; }
+.doc-section:last-child { margin-bottom: 0; }
+.section-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; margin-bottom: 20rpx; padding-left: 20rpx; border-left: 6rpx solid #07C160; }
+.section-content { padding-left: 8rpx; }
+.doc-para { font-size: 28rpx; color: #4A5568; line-height: 2; margin-bottom: 16rpx; }
+.doc-para:last-child { margin-bottom: 0; }
+.doc-para.indent { text-indent: 2em; }
+.contact-line { text-indent: 0; padding: 20rpx 24rpx; background: rgba(7, 193, 96, 0.06); border-radius: 16rpx; border-left: 6rpx solid #07C160; font-weight: 600; color: #2D3748; margin-top: 12rpx; word-break: break-all; }
+.doc-list { margin: 16rpx 0 8rpx 16rpx; }
+.doc-list-item { display: flex; align-items: flex-start; margin-bottom: 16rpx; }
+.doc-list-item:last-child { margin-bottom: 0; }
+.list-marker { width: 12rpx; height: 12rpx; border-radius: 50%; background: linear-gradient(135deg, #07C160, #05A050); margin-top: 20rpx; margin-right: 16rpx; flex-shrink: 0; }
+.list-text { flex: 1; font-size: 28rpx; color: #4A5568; line-height: 2; }
+.text-bold { font-weight: 700; color: #2D3748; }
+.doc-footer { margin-top: 64rpx; text-align: right; padding-right: 16rpx; }
+.doc-footer-divider { width: 100%; height: 2rpx; background: linear-gradient(90deg, transparent, rgba(7, 193, 96, 0.3), transparent); margin-bottom: 36rpx; }
+.footer-org { font-size: 28rpx; font-weight: 600; color: #2D3748; margin-bottom: 8rpx; }
+.footer-date { font-size: 26rpx; color: #A0AEC0; letter-spacing: 2rpx; }
+
+@media (prefers-color-scheme: dark) {
+  page { background-color: #121212; }
+  .mesh-bg {
+    background:
+      radial-gradient(circle at 15% 50%, rgba(7, 193, 96, 0.06), transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(97, 201, 242, 0.06), transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(255, 185, 0, 0.04), transparent 50%);
+    background-color: #1A1A1A;
+  }
+  .glass-card { background: rgba(30, 30, 30, 0.75); border-color: rgba(255, 255, 255, 0.06); box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3); }
+  .doc-title { color: #FFF; }
+  .doc-card { color: rgba(255, 255, 255, 0.8); }
+  .doc-meta { color: rgba(255, 255, 255, 0.65); }
+  .section-title { color: #FFF; border-left-color: #38A169; }
+  .doc-para, .list-text { color: rgba(255, 255, 255, 0.8); }
+  .text-bold { color: #E2E8F0; }
+  .contact-line { background: rgba(7, 193, 96, 0.08); border-left-color: #38A169; color: #E2E8F0; }
+  .list-marker { background: linear-gradient(135deg, #38A169, #2F855A); }
+  .footer-org { color: #E2E8F0; }
+  .footer-date { color: #718096; }
+  .doc-footer-divider { background: linear-gradient(90deg, transparent, rgba(7, 193, 96, 0.2), transparent); }
+}

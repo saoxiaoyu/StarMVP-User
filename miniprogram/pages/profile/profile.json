@@ -1,0 +1,11 @@
+{
+    "navigationStyle": "custom",
+    "backgroundColor": "@windowBgColor",
+    "backgroundTextStyle": "@bgTextStyle",
+    "initialRenderingCache": "static",
+    "usingComponents": {
+        "privacy-popup": "/components/privacy-popup/privacy-popup",
+        "checkin-calendar": "../../components/checkin-calendar/index",
+        "star-loading": "/components/star-loading/index"
+    }
+}

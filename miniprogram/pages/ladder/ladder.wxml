@@ -1,0 +1,169 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <text class="nav-title">星际天梯</text>
+    </view>
+  </view>
+
+  <view class="tab-header">
+    <view class="tab-item {{activeTab === 'global' ? 'active' : ''}}" bindtap="switchTab" data-tab="global">
+      <image class="tab-icon" src="/images/tianti/overall_ranking.png"></image>
+      <text>总榜</text>
+    </view>
+    <view class="tab-item {{activeTab === 'grade' ? 'active' : ''}}" bindtap="switchTab" data-tab="grade">
+      <image class="tab-icon" src="/images/tianti/planet.png"></image>
+      <text>{{isGuest ? '年级榜（需登录）' : (myGrade ? myGrade + '级排行榜' : '年级榜')}}</text>
+    </view>
+  </view>
+
+
+  <scroll-view scroll-y enable-flex class="main-scroll" show-scrollbar="{{false}}"
+    wx:if="{{activeTab === 'global' && isLoadingGlobal && globalList.length === 0}}">
+    <view class="sk-ladder-list">
+      <view class="glass-card sk-ladder-item" wx:for="{{9}}" wx:key="index">
+        <view class="sk sk-circle" style="width: 64rpx; height: 64rpx"></view>
+        <view class="sk sk-circle" style="width: 80rpx; height: 80rpx"></view>
+        <view style="flex: 1; display: flex; flex-direction: column; gap: 12rpx">
+          <view class="sk sk-text" style="width: 50%"></view>
+          <view class="sk sk-text-sm" style="width: 30%"></view>
+        </view>
+        <view class="sk sk-text" style="width: 60rpx"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view wx:if="{{activeTab === 'global' && !(isLoadingGlobal && globalList.length === 0)}}" show-scrollbar="{{false}}"
+    scroll-y type="list" class="main-scroll"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="{{true}}"
+    refresher-threshold="{{refresherThreshold || 90}}"
+    refresher-default-style="none"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindrefresherpulling="onPullingGlobal"
+    bindrefresherrestore="onRestoreGlobal"
+    refresher-triggered="{{isRefreshingGlobal}}">
+
+    <view slot="refresher" class="custom-refresher">
+      <view class="refresher-content">
+        <view class="refresher-icon" id="refresher-icon-global"><star-loading size="{{76}}" active="{{isRefreshingGlobal}}" /></view>
+        <text class="refresher-text">{{isRefreshingGlobal ? '正在探索星际...' : '下拉探索星际...'}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{globalList.length === 0 && !isLoadingGlobal}}" class="empty">
+      <text>暂无数据</text>
+    </view>
+
+    <view wx:for="{{globalList}}" wx:key="_id"
+          class="glass-card ladder-item {{item._openid === myOpenid ? 'mine' : ''}} {{index === 0 ? 'top-1' : (index === 1 ? 'top-2' : (index === 2 ? 'top-3' : ''))}}"
+          hover-class="ladder-item--active" hover-stay-time="60">
+      <view class="rank-box">
+        <image wx:if="{{index === 0}}" class="rank-icon" src="/images/tianti/tianti_1.png"></image>
+        <image wx:elif="{{index === 1}}" class="rank-icon" src="/images/tianti/tianti_2.png"></image>
+        <image wx:elif="{{index === 2}}" class="rank-icon" src="/images/tianti/tianti_3.png"></image>
+        <text wx:else class="rank-num-text blue-num">{{index + 1}}</text>
+      </view>
+      <image class="avatar" src="{{item.avatarUrl || '/images/zhanwei.png'}}" mode="aspectFill" lazy-load="true" webp="{{true}}" fade-in binderror="onImgError"></image>
+      <view class="user-info">
+        <view class="name-row">
+          <text class="nickname">{{item.nickname}}</text>
+          <view class="level-tag" style="{{'background-color: ' + (item.levelColor || '#07C160') + ';'}}">{{item.levelText}}</view>
+        </view>
+      </view>
+      <view class="stars-box">
+        <text class="stars-num">{{item.stars}}</text>
+        <image class="star-icon" src="/images/tianti/stars.png"></image>
+      </view>
+    </view>
+
+    <view class="loading-more {{isGuest ? 'guest-tail' : ''}}" wx:if="{{(isLoadingGlobal || isGuest) && globalList.length > 0}}">
+      <block wx:if="{{isLoadingGlobal || isGuestTailLoading}}">
+        <star-loading />
+        <text>正在加载探索中...</text>
+      </block>
+    </view>
+    <view class="no-more" wx:if="{{!isGuest && !globalHasMore && pageFinishedGlobal && globalList.length > 0}}">
+      <text class="divider-line"></text>
+      <text>到底啦</text>
+      <text class="divider-line"></text>
+    </view>
+  </scroll-view>
+
+
+  <scroll-view scroll-y enable-flex class="main-scroll" show-scrollbar="{{false}}"
+    wx:if="{{activeTab === 'grade' && !isGuest && isLoadingGrade && gradeList.length === 0}}">
+    <view class="sk-ladder-list">
+      <view class="glass-card sk-ladder-item" wx:for="{{9}}" wx:key="index">
+        <view class="sk sk-circle" style="width: 64rpx; height: 64rpx"></view>
+        <view class="sk sk-circle" style="width: 80rpx; height: 80rpx"></view>
+        <view style="flex: 1; display: flex; flex-direction: column; gap: 12rpx">
+          <view class="sk sk-text" style="width: 50%"></view>
+          <view class="sk sk-text-sm" style="width: 30%"></view>
+        </view>
+        <view class="sk sk-text" style="width: 60rpx"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view wx:if="{{activeTab === 'grade' && !isGuest && !(isLoadingGrade && gradeList.length === 0)}}" show-scrollbar="{{false}}"
+    scroll-y type="list" class="main-scroll"
+    bindscrolltolower="onReachBottomGrade"
+    refresher-enabled="{{true}}"
+    refresher-threshold="{{refresherThreshold || 90}}"
+    refresher-default-style="none"
+    bindrefresherrefresh="onPullDownRefreshGrade"
+    bindrefresherpulling="onPullingGrade"
+    bindrefresherrestore="onRestoreGrade"
+    refresher-triggered="{{isRefreshingGrade}}">
+
+    <view slot="refresher" class="custom-refresher">
+      <view class="refresher-content">
+        <view class="refresher-icon" id="refresher-icon-grade"><star-loading size="{{76}}" active="{{isRefreshingGrade}}" /></view>
+        <text class="refresher-text">{{isRefreshingGrade ? '正在探索星际...' : '下拉探索星际...'}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{hasLoadedGrade && !myGrade}}" class="empty">
+      <text>未找到你的年级信息，请先完善注册资料</text>
+    </view>
+
+    <view wx:if="{{gradeList.length === 0 && !isLoadingGrade && hasLoadedGrade && myGrade}}" class="empty">
+      <text>暂无数据</text>
+    </view>
+
+    <view wx:for="{{gradeList}}" wx:key="_id"
+          class="glass-card ladder-item {{item._openid === myOpenid ? 'mine' : ''}} {{index === 0 ? 'top-1' : (index === 1 ? 'top-2' : (index === 2 ? 'top-3' : ''))}}"
+          hover-class="ladder-item--active" hover-stay-time="60">
+      <view class="rank-box">
+        <image wx:if="{{index === 0}}" class="rank-icon" src="/images/tianti/tianti_1.png"></image>
+        <image wx:elif="{{index === 1}}" class="rank-icon" src="/images/tianti/tianti_2.png"></image>
+        <image wx:elif="{{index === 2}}" class="rank-icon" src="/images/tianti/tianti_3.png"></image>
+        <text wx:else class="rank-num-text blue-num">{{index + 1}}</text>
+      </view>
+      <image class="avatar" src="{{item.avatarUrl || '/images/zhanwei.png'}}" mode="aspectFill" lazy-load="true" webp="{{true}}" fade-in binderror="onImgError"></image>
+      <view class="user-info">
+        <view class="name-row">
+          <text class="nickname">{{item.nickname}}</text>
+          <view class="level-tag" style="{{'background-color: ' + (item.levelColor || '#07C160') + ';'}}">{{item.levelText}}</view>
+        </view>
+      </view>
+      <view class="stars-box">
+        <text class="stars-num">{{item.stars}}</text>
+        <image class="star-icon" src="/images/tianti/stars.png"></image>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{isLoadingGrade && gradeList.length > 0}}">
+      <star-loading />
+      <text>正在加载探索中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!gradeHasMore && pageFinishedGrade && gradeList.length > 0}}">
+      <text class="divider-line"></text>
+      <text>本年级共 {{gradeList.length}} 人</text>
+      <text class="divider-line"></text>
+    </view>
+  </scroll-view>
+  <privacy-popup></privacy-popup>
+</view>

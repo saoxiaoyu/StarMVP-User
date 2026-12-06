@@ -1,0 +1,75 @@
+{
+  "renderer": "skyline",
+  "componentFramework": "glass-easel",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "disableABTest": true
+    }
+  },
+  "pages": [
+    "pages/activity/activity",
+    "pages/ladder/ladder",
+    "pages/profile/profile"
+  ],
+  "subpackages": [
+    {
+      "root": "subpkg",
+      "pages": [
+        "login/login",
+        "activity-detail/activity-detail",
+        "agreement/agreement",
+        "privacy/privacy"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/activity/activity": {
+      "network": "all",
+      "packages": [
+        "subpkg"
+      ]
+    },
+    "pages/profile/profile": {
+      "network": "all",
+      "packages": [
+        "subpkg"
+      ]
+    }
+  },
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "@navTextStyle",
+    "backgroundColor": "@windowBgColor",
+    "backgroundTextStyle": "@bgTextStyle"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "__usePrivacyCheck__": true,
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "color": "@tabFontColor",
+    "selectedColor": "@tabSelectedColor",
+    "backgroundColor": "@tabBgColor",
+    "borderStyle": "@tabBorderStyle",
+    "list": [
+      {
+        "pagePath": "pages/activity/activity",
+        "iconPath": "@iconActivity",
+        "selectedIconPath": "@iconActivitySelected"
+      },
+      {
+        "pagePath": "pages/ladder/ladder",
+        "iconPath": "@iconLadder",
+        "selectedIconPath": "@iconLadderSelected"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "@iconProfile",
+        "selectedIconPath": "@iconProfileSelected"
+      }
+    ]
+  }
+}

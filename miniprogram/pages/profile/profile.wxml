@@ -1,0 +1,330 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <view class="nav-cs-wrap">
+        <button class="nav-cs-btn" open-type="contact" hover-class="nav-cs-btn--active" hover-stay-time="100"
+          session-from="profile-page"
+          show-message-card="{{true}}"
+          send-message-title="星籍客服"
+          send-message-path="/pages/profile/profile">
+          <image class="nav-cs-icon" src="{{theme === 'dark' ? '/images/profile/customer-service_dark.png' : '/images/profile/customer-service_light.png'}}"></image>
+        </button>
+      </view>
+      <text class="nav-title">我的星籍</text>
+      <view class="nav-cs-placeholder"></view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="main-scroll" wx:if="{{!dataReady}}" show-scrollbar="{{false}}">
+    <view class="content-wrapper">
+      <view class="glass-card sk-header">
+        <view class="sk-row">
+          <view class="sk sk-circle" style="width: 140rpx; height: 140rpx; flex-shrink: 0"></view>
+          <view class="sk-header-info">
+            <view class="sk sk-text-lg" style="width: 50%"></view>
+            <view class="sk sk-text" style="width: 70%"></view>
+            <view class="sk sk-text-sm" style="width: 80%; margin-top: 4rpx"></view>
+          </view>
+        </view>
+        <view class="sk-action-row">
+          <view class="sk sk-action-btn"></view>
+          <view class="sk sk-action-btn"></view>
+          <view class="sk sk-action-btn"></view>
+        </view>
+      </view>
+      <view class="sk-tab-bar">
+        <view class="sk sk-tab"></view>
+        <view class="sk sk-tab"></view>
+      </view>
+      <view class="glass-card sk-history-item" wx:for="{{4}}" wx:key="index">
+        <view style="flex: 1; display: flex; flex-direction: column; gap: 12rpx">
+          <view class="sk sk-text" style="width: 40%"></view>
+          <view class="sk sk-text-sm" style="width: 60%"></view>
+        </view>
+        <view class="sk sk-text" style="width: 60rpx"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view scroll-y type="custom" enable-flex class="main-scroll" wx:if="{{dataReady}}" show-scrollbar="{{false}}"
+    refresher-enabled="{{!showQrModal && !showBadgeModal && !isCheckingIn}}"
+    refresher-threshold="{{refresherThreshold}}" bindrefresherpulling="onPulling" bindrefresherrestore="onRestore" refresher-triggered="{{isRefreshing}}"
+    refresher-default-style="none" bindrefresherrefresh="onProfileRefresh">
+    <view slot="refresher" class="custom-refresher">
+      <view class="refresher-content">
+        <view class="refresher-icon" id="refresher-icon-profile"><star-loading size="{{76}}" active="{{isRefreshing}}" /></view>
+        <text class="refresher-text">{{isRefreshing ? '正在探索星际...' : '下拉探索星际...'}}</text>
+      </view>
+    </view>
+    <view class="content-wrapper">
+      <view class="section-status section-error" wx:if="{{profileError}}">
+        <text>资料暂未更新，已保留现有内容</text>
+        <button class="section-retry" bindtap="onProfileRefresh" loading="{{isRefreshing}}" disabled="{{isRefreshing}}" hover-class="btn-hover">重试</button>
+      </view>
+
+      <view class="glass-card header-card">
+        <view class="header-content">
+          <view class="user-row">
+            <view class="avatar-wrap {{isActiveAdmin ? 'admin-glow' : ''}}" bindtap="onAvatarTap">
+              <view wx:if="{{isActiveAdmin}}" class="admin-ring"></view>
+              <image class="avatar" src="{{avatarUrl || '/images/zhanwei.png'}}" mode="aspectFill" webp="{{true}}" fade-in preload="{{true}}" binderror="onAvatarError"></image>
+              <view wx:if="{{!userInfo.email}}" class="avatar-join-hint">
+                <text>+</text>
+              </view>
+            </view>
+            <view class="info">
+              <view class="name-row">
+                <text class="nickname">{{userInfo.nickname || '星际旅客'}}</text>
+                <view wx:if="{{levelInfo}}" class="level-tag" style="{{'background-color: ' + (levelInfo.color || '#07C160') + ';'}}">{{levelInfo.label}}</view>
+              </view>
+              <view class="desc-row">
+                <text class="desc" bindtap="{{userInfo.email ? '' : 'onAvatarTap'}}">{{userInfo.email || '点击头像加入我们'}}</text>
+              </view>
+              <view class="level-progress-row" wx:if="{{levelInfo && userInfo.email}}">
+                <view class="level-progress-track">
+                  <view class="level-progress-fill" style="{{'width: ' + (levelProgress || 0) + '%; background-color: ' + (levelInfo.color || '#07C160') + ';'}}"></view>
+                </view>
+                <text class="level-progress-label">{{nextLevelStars === 'MAX' ? '已满级' : levelProgress + '%'}}</text>
+              </view>
+            </view>
+            <view class="logout-block" wx:if="{{userInfo.email}}" bindtap="onLogout" hover-class="logout-block--active" hover-stay-time="100">
+              <image class="logout-icon" src="{{theme === 'dark' ? '/images/profile/cancel_dark.png' : '/images/profile/cancel_light.png'}}"></image>
+            </view>
+          </view>
+
+          <view class="action-row" wx:if="{{userInfo.email}}">
+            <view class="action-btn qr-btn" bindtap="onShowQr" hover-class="btn-hover" hover-stay-time="100">
+              <image class="action-icon" src="{{theme === 'dark' ? '/images/profile/QR_dark.png' : '/images/profile/QR_light.png'}}"></image>
+              <text>星码</text>
+            </view>
+            <view class="action-btn checkin-wrap-btn {{isCheckingIn ? 'disabled' : ''}}" bindtap="onCheckIn" hover-class="{{isCheckingIn ? 'none' : 'btn-hover'}}">
+              <view class="btn-inner">
+                <image class="action-icon" src="/images/profile/qiandao.png"></image>
+                <text>{{isCheckingIn ? '拾星中…' : '拾星'}}</text>
+              </view>
+              <view wx:if="{{showCheckinAnim}}" class="particle-container">
+                <view wx:for="{{particleCount}}" wx:key="index" id="particle-{{index}}" class="star-particle">{{index % 5 === 0 ? '✦' : (index % 5 === 1 ? '✨' : (index % 5 === 2 ? '⭐' : (index % 5 === 3 ? '⚡' : '💫')))}}</view>
+                <view id="checkin-float-num" class="anim-float-num">+{{addedStars}}</view>
+              </view>
+            </view>
+            <view class="action-btn checkin-admin-btn" wx:if="{{isActiveAdmin}}" bindtap="onOpenCheckinPanel" hover-class="btn-hover">
+              <image class="action-icon" src="{{theme === 'dark' ? '/images/profile/scanning_dark.png' : '/images/profile/scanning_light.png'}}"></image>
+              <text>录入</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tab-header">
+        <view class="tab-item {{activeTab === 'history' ? 'active' : ''}}" bindtap="switchTab" data-tab="history">
+          <text class="tab-text">星辰记录</text>
+          <view class="active-line"></view>
+        </view>
+        <view class="tab-item {{activeTab === 'badges' ? 'active' : ''}}" bindtap="switchTab" data-tab="badges">
+          <text class="tab-text">成就徽章</text>
+          <view class="active-line"></view>
+        </view>
+      </view>
+
+      <view class="tab-content" wx:if="{{activeTab === 'history'}}">
+        <checkin-calendar
+          wx:if="{{userInfo.email}}"
+          year="{{calendarYear}}" month="{{calendarMonth}}" today="{{calendarToday}}" error="{{calendarError}}"
+          checkinDays="{{calendarDays}}"
+          streak="{{calendarStreak}}"
+          loading="{{calendarLoading}}"
+          bind:monthchange="onCalendarMonthChange"
+        />
+        <view class="section-status section-error" wx:if="{{calendarError}}">
+          <text>签到日历暂未更新</text>
+          <button class="section-retry" bindtap="retryCalendar" loading="{{calendarLoading}}" disabled="{{calendarLoading}}" hover-class="btn-hover">重试</button>
+        </view>
+        <view class="points-header glass-card">
+          <view class="points-summary">
+            <view class="summary-item">
+              <text class="summary-label">可用星辰</text>
+              <text class="summary-val">{{userInfo.currentStars || 0}}</text>
+            </view>
+            <view class="summary-divider"></view>
+            <view class="summary-item">
+              <text class="summary-label">历史总星辰</text>
+              <text class="summary-val">{{userInfo.stars || 0}}</text>
+            </view>
+          </view>
+          <text class="history-sub">近期 7 天的变动记录</text>
+        </view>
+        <view class="section-status" wx:if="{{historyLoading && pointsHistory.length === 0}}">
+          <star-loading /><text>正在加载星辰记录</text>
+        </view>
+        <view class="section-status section-error" wx:if="{{historyError}}">
+          <text>星辰记录暂未更新</text>
+          <button class="section-retry" bindtap="retryHistory" loading="{{historyLoading}}" disabled="{{historyLoading}}" hover-class="btn-hover">重试</button>
+        </view>
+        <view class="empty-state" wx:if="{{!historyLoading && !historyError && pointsHistory.length === 0}}">
+          <image class="empty-img" src="/images/zhanwei.png" />
+          <text class="empty-text">近 7 天没有星辰变动记录</text>
+        </view>
+        <view class="history-list" wx:if="{{pointsHistory.length > 0}}">
+          <view class="glass-card history-item" wx:for="{{pointsHistory}}" wx:key="_id">
+            <view class="history-left">
+              <text class="history-title">{{item.reason || '活动获取'}}</text>
+              <text class="history-time">{{item.timeStr}}</text>
+            </view>
+            <view class="history-right {{item.amount > 0 ? 'positive' : 'negative'}}">
+              <text>{{item.amount > 0 ? '+' : ''}}{{item.amount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tab-content" wx:if="{{activeTab === 'badges'}}">
+        <view class="section-status" wx:if="{{badgesLoading && badgesList.length === 0}}">
+          <star-loading /><text>正在加载成就徽章</text>
+        </view>
+        <view class="section-status section-error" wx:if="{{badgesError}}">
+          <text>部分徽章资料暂未更新</text>
+          <button class="section-retry" bindtap="retryBadges" loading="{{badgesLoading}}" disabled="{{badgesLoading}}" hover-class="btn-hover">重试</button>
+        </view>
+        <view class="empty-state" wx:if="{{!badgesLoading && !badgesError && badgesList.length === 0}}">
+          <image class="empty-img" src="/images/zhanwei.png" />
+          <text class="empty-text">尚未获得徽章，继续努力吧</text>
+        </view>
+        <block wx:if="{{badgesList.length > 0}}">
+          <view class="sort-toggle-row">
+            <view class="sort-btn {{badgeSortMode === 'date' ? 'sort-active' : ''}}" bindtap="switchBadgeSort" data-mode="date">
+              <text>按日期 {{badgeSortMode === 'date' ? (badgeSortAsc ? '↑' : '↓') : ''}}</text>
+            </view>
+            <view class="sort-btn {{badgeSortMode === 'rarity' ? 'sort-active' : ''}}" bindtap="switchBadgeSort" data-mode="rarity">
+              <text>按稀有度 {{badgeSortMode === 'rarity' ? (badgeSortAsc ? '↑' : '↓') : ''}}</text>
+            </view>
+          </view>
+          <view class="grid-list">
+            <view class="glass-card grid-item badge-item {{!item.isOwned ? 'locked' : ''}} rarity-border-{{item.rarity || 1}}" wx:for="{{badgesList}}" wx:key="badgeId" bindtap="onBadgeClick" data-item="{{item}}">
+              <image class="item-img {{!item.isOwned ? 'item-img-locked' : ''}}" src="{{item.imgUrl || '/images/zhanwei.png'}}" lazy-load="true" webp="{{true}}" fade-in binderror="onBadgeImgError" data-index="{{index}}" />
+              <text class="item-name">{{item.name}}</text>
+              <text class="item-hint" wx:if="{{!item.isOwned}}">{{item.unlockHint}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <view id="badge-mask" class="modal-mask {{badgeOpening ? 'badge-opening' : ''}}" wx:if="{{showBadgeModal}}" bindtap="closeBadgeModal" catchtouchmove="preventEvent">
+    <view class="glass-card modal-content badge-detail-modal" catchtap="preventEvent" id="badge-modal">
+      <view class="modal-body badge-modal-body">
+        <view class="badge-glow-wrap {{selectedBadge.isOwned ? 'rarity-' + (selectedBadge.rarity || 1) : 'badge-modal-locked'}}">
+          <image class="badge-img-modal {{selectedBadge.isOwned ? '' : 'badge-img-modal-locked'}}" src="{{selectedBadge.imgUrl || '/images/zhanwei.png'}}" mode="aspectFill" webp="{{true}}" fade-in binderror="onBadgeModalImgError"></image>
+        </view>
+        <text class="badge-detail-motto">"{{selectedBadge.motto || selectedBadge.description || '愿星光照亮你的前路'}}"</text>
+        <text class="badge-detail-date" wx:if="{{selectedBadge.earnedAt}}">获得于: {{selectedBadge.earnedAt}}</text>
+        <view class="badge-modal-progress" wx:if="{{!selectedBadge.isOwned && selectedBadge.progressTarget}}">
+          <view class="badge-progress-bar-modal">
+            <view class="badge-progress-fill-modal" style="{{'width: ' + (selectedBadge.progressPercent || 0) + '%;'}}"></view>
+          </view>
+          <text class="badge-progress-label">{{selectedBadge.progressCurrent}} / {{selectedBadge.progressTarget}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showQrModal}}" bindtap="onCloseQrModal">
+    <view class="glass-card modal-content qr-modal" catchtap="preventEvent">
+      <view class="modal-header">
+        <text class="modal-title">身份凭证</text>
+        <view class="close-icon" bindtap="onCloseQrModal">×</view>
+      </view>
+      <view class="modal-body">
+        <text class="qr-desc">向工作人员出示您的身份码</text>
+        <view class="qr-canvas-box" bindlongpress="onSaveQrCode">
+          <canvas type="2d" id="myQrcode" class="qrcode-canvas" style="width: 200px; height: 200px;"></canvas>
+        </view>
+        <button class="qr-save-btn {{!qrReady || qrSaving ? 'is-disabled' : ''}}" bindtap="onSaveQrCode" loading="{{qrSaving}}" disabled="{{!qrReady || qrSaving}}">{{qrSaving ? '保存中…' : (qrReady ? '保存二维码' : '正在绘制…')}}</button>
+      </view>
+    </view>
+  </view>
+
+  <canvas wx:if="{{needShareCanvas}}" type="2d" id="shareCanvas" class="share-canvas-offscreen" style="width: 500px; height: 400px;"></canvas>
+
+  <view wx:if="{{isActiveAdmin && showCheckinPanel}}" class="checkin-panel-overlay" id="checkin-panel-mask">
+    <view class="checkin-panel" id="checkin-panel-body" catchtap="preventEvent">
+      <view class="custom-nav checkin-panel-header" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+        <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+          <view class="nav-back" bindtap="onCloseCheckinPanel" hover-class="nav-back-hover">
+            <image class="nav-cancel-icon nav-cancel-light" src="/images/profile/canceltab_light.png"></image>
+            <image class="nav-cancel-icon nav-cancel-dark" src="/images/profile/canceltab_dark.png"></image>
+          </view>
+          <text class="nav-title nav-title-with-back">活动录入</text>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="checkin-panel-scroll" show-scrollbar="{{false}}">
+
+        <view class="checkin-card">
+          <view class="checkin-card-head">
+            <view class="checkin-step-num">1</view>
+            <text class="checkin-card-title">选择活动</text>
+          </view>
+          <picker bindchange="onCheckinActivityChange" range="{{checkinActivityOptions}}" range-key="title">
+            <view class="checkin-picker {{checkinActivityTitle ? 'picker-selected' : ''}}">
+              <text>{{checkinActivityOptions.length > 0 ? (checkinActivityTitle ? checkinActivityTitle : '点击选择正在进行的活动') : '暂无活动可选'}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="checkin-card">
+          <view class="checkin-card-head">
+            <view class="checkin-step-num">2</view>
+            <text class="checkin-card-title">扫码录入</text>
+          </view>
+          <view class="checkin-scan-row">
+            <view class="checkin-scan-btn" bindtap="scanCheckinCode" hover-class="btn-hover">
+              <image class="checkin-scan-btn-icon" src="{{theme === 'dark' ? '/images/profile/scanning_dark.png' : '/images/profile/scanning_light.png'}}"></image>
+              <text>打开扫码器</text>
+            </view>
+          </view>
+          <view class="checkin-scan-hint" wx:if="{{checkinScannedList.length === 0}}">
+            <text>请对准用户的星码进行扫描</text>
+          </view>
+        </view>
+
+        <view class="checkin-card">
+          <view class="checkin-card-head">
+            <view class="checkin-step-num">3</view>
+            <text class="checkin-card-title">已扫名单</text>
+            <view class="checkin-list-count" wx:if="{{checkinScannedList.length > 0}}">{{checkinScannedList.length}}人</view>
+            <view class="checkin-clear-btn" wx:if="{{checkinScannedList.length > 0}}" bindtap="clearCheckinScanned" hover-class="checkin-clear-btn--active">清空</view>
+          </view>
+
+          <view class="checkin-empty" wx:if="{{checkinScannedList.length === 0}}">
+            <text class="checkin-empty-icon">📋</text>
+            <text>扫码后学号将出现在这里</text>
+          </view>
+
+          <view class="checkin-scanned-list" wx:else>
+            <view class="checkin-scanned-item" wx:for="{{checkinScannedList}}" wx:key="studentId">
+              <view class="checkin-item-seq">{{index + 1}}</view>
+              <view class="checkin-item-info">
+                <text class="checkin-item-id">{{item.studentId}}</text>
+                <text class="checkin-item-time">{{item.scanAt}}</text>
+              </view>
+              <view class="checkin-item-del" bindtap="removeCheckinScanned" data-index="{{index}}" hover-class="checkin-item-del--active">移除</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="checkin-submit-wrap">
+          <button class="checkin-submit-btn {{checkinScannedList.length === 0 || !checkinActivityId || checkinSubmitting ? 'disabled' : ''}}" bindtap="submitCheckinQueue" hover-class="btn-hover">
+            {{checkinSubmitting ? '提交中...' : (checkinScannedList.length > 0 ? '提交 ' + checkinScannedList.length + ' 人至审批' : '确认提交至审批')}}
+          </button>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <privacy-popup></privacy-popup>
+</view>

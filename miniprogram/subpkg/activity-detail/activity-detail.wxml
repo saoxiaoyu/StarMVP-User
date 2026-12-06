@@ -1,0 +1,84 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <view class="nav-back" bindtap="onNavBack" hover-class="nav-back-hover">
+        <image class="nav-cancel-icon nav-cancel-light" src="/images/profile/canceltab_light.png"></image>
+        <image class="nav-cancel-icon nav-cancel-dark" src="/images/profile/canceltab_dark.png"></image>
+      </view>
+      <text class="nav-title nav-title-with-back">活动详情</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="main-scroll" wx:if="{{loading}}" show-scrollbar="{{false}}">
+    <view class="sk-detail-wrapper">
+      <view class="sk sk-cover-img"></view>
+      <view class="glass-card sk-detail-card">
+        <view class="sk sk-text" style="width: 30%; height: 32rpx; margin-bottom: 20rpx"></view>
+        <view class="sk sk-text-lg" style="width: 80%; margin-bottom: 12rpx"></view>
+        <view class="sk sk-text-lg" style="width: 55%; margin-bottom: 36rpx"></view>
+        <view class="sk-meta-block">
+          <view class="sk sk-text" style="width: 70%; margin-bottom: 20rpx"></view>
+          <view class="sk sk-text" style="width: 60%; margin-bottom: 20rpx"></view>
+          <view class="sk sk-text" style="width: 50%"></view>
+        </view>
+        <view class="sk-divider"></view>
+        <view class="sk sk-text" style="width: 25%; height: 32rpx; margin-bottom: 24rpx"></view>
+        <view class="sk sk-text" style="width: 100%; margin-bottom: 14rpx"></view>
+        <view class="sk sk-text" style="width: 95%; margin-bottom: 14rpx"></view>
+        <view class="sk sk-text" style="width: 85%; margin-bottom: 14rpx"></view>
+        <view class="sk sk-text" style="width: 70%; margin-bottom: 14rpx"></view>
+        <view class="sk sk-text" style="width: 60%"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view scroll-y type="custom" class="main-scroll" wx:if="{{!loading && activity}}" show-scrollbar="{{false}}"
+    id="detail-scroll" bindscroll="onDetailScroll">
+
+    <view class="detail-wrapper">
+      <image class="cover-img" id="cover-img" src="{{activity.imgUrl || '/images/zhanwei.png'}}" mode="aspectFill" webp="{{true}}" fade-in preload="{{true}}" binderror="onCoverError"></image>
+
+      <view class="content-wrapper">
+        <view class="glass-card detail-card" id="detail-card">
+          <view class="type-badge" wx:if="{{activity.activityType}}" style="{{'background: ' + (activity.activityTypeColor || '#5B6AF5') + ';'}}">{{activity.activityType}}</view>
+          <text class="title" user-select="true">{{activity.title}}</text>
+
+          <view class="meta-section">
+            <view class="meta-item">
+              <text class="meta-label">时间：</text>
+              <text class="meta-value" user-select="true">{{activity.startDate}} 至 {{activity.endDate}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="meta-label">地点：</text>
+              <text class="meta-value" user-select="true">{{activity.location}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="meta-label">奖励：</text>
+              <text class="meta-value prize-value" user-select="true">{{activity.stars}} 星辰</text>
+            </view>
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="desc-section">
+            <text class="section-title">活动详情</text>
+            <text class="desc-text" user-select="true">{{activity.description}}</text>
+          </view>
+
+          <button wx:if="{{canShare}}" class="share-btn" open-type="share" hover-class="btn-pressed">
+            <text class="share-btn-icon">✦</text>
+            <text>分享给好友</text>
+          </button>
+        </view>
+        <view wx:if="{{endedActivityAdUnitId}}" class="{{endedActivityAdLoaded ? 'activity-ad-loaded' : ''}}">
+          <ad-custom unit-id="{{endedActivityAdUnitId}}" bindload="onEndedActivityAdLoad"
+            binderror="dismissEndedActivityAd" bindclose="dismissEndedActivityAd"></ad-custom>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <privacy-popup></privacy-popup>
+</view>

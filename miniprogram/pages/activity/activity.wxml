@@ -1,0 +1,73 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <text class="nav-title">近期活动</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="main-scroll" wx:if="{{isLoading && totalActivities.length === 0}}" show-scrollbar="{{false}}">
+    <view class="skeleton-list content-wrapper">
+      <view class="glass-card sk-activity-card" wx:for="{{5}}" wx:key="index">
+        <view class="sk-cover-wrap">
+          <view class="sk sk-cover-img"></view>
+          <view class="sk-info-overlay">
+            <view class="sk sk-title-bar" style="width: 65%"></view>
+            <view class="sk-meta-bar">
+              <view class="sk sk-meta-seg" style="width: 40%"></view>
+              <view class="sk sk-meta-seg" style="width: 25%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view scroll-y type="list" class="main-scroll" show-scrollbar="{{false}}"
+    wx:if="{{!(isLoading && totalActivities.length === 0)}}"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="{{true}}"
+    refresher-threshold="{{refresherThreshold || 90}}"
+    refresher-default-style="none"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindrefresherpulling="onPulling"
+    bindrefresherrestore="onRestore"
+    refresher-triggered="{{isRefreshing}}">
+
+    <view slot="refresher" class="custom-refresher">
+      <view class="refresher-content">
+        <view class="refresher-icon" id="refresher-icon"><star-loading size="{{76}}" active="{{isRefreshing}}" /></view>
+        <text class="refresher-text">{{isRefreshing ? '正在探索星际...' : '下拉探索星际...'}}</text>
+      </view>
+    </view>
+
+    <view wx:for="{{totalActivities}}" wx:key="_id" class="{{index < 6 ? 'card-anim-wrap' : ''}}" style="{{index < 6 ? 'animation-delay:' + index * 0.06 + 's' : ''}}">
+      <activity-card item="{{item}}"></activity-card>
+    </view>
+
+    <view class="empty-state" wx:if="{{!isLoading && totalActivities.length === 0 && pageFinished}}">
+      <text class="empty-icon">🔭</text>
+      <text class="empty-title">暂无活动</text>
+      <text class="empty-desc">近期没有新活动，敬请期待~</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{isLoading && totalActivities.length > 0}}">
+      <star-loading />
+      <text>正在加载探索中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && totalActivities.length > 0}}">
+      <text class="divider-line"></text>
+      <text>到底啦</text>
+      <text class="divider-line"></text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{startupAdUnitId}}" class="startup-ad">
+    <ad-custom class="{{startupAdLoaded ? 'startup-ad-unit--loaded' : ''}}" unit-id="{{startupAdUnitId}}"
+      bindload="startupAdLoad" binderror="startupAdError" bindclose="startupAdClose"></ad-custom>
+  </view>
+
+  <privacy-popup></privacy-popup>
+</view>

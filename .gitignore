@@ -1,0 +1,12 @@
+*.local.js
+project.private.config.json
+node_modules/
+miniprogram_npm/
+projectmaps/
+*.map
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store

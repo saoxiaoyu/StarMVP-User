@@ -1,0 +1,34 @@
+{
+    "light": {
+        "navTextStyle": "black",
+        "windowBgColor": "#F6F6F6",
+        "bgTextStyle": "dark",
+        "tabFontColor": "#999999",
+        "tabSelectedColor": "#07C160",
+        "tabBgColor": "#FFFFFF",
+        "tabBorderStyle": "white",
+        "iconActivity": "images/tabs/activity_light.png",
+        "iconActivitySelected": "images/tabs/activity_active.png",
+        "iconLadder": "images/tabs/heavenly_light.png",
+        "iconLadderSelected": "images/tabs/heavenly_active.png",
+        "iconProfile": "images/tabs/profile-light.png",
+        "iconProfileSelected": "images/tabs/profile-active.png",
+        "iconQr": "/images/profile/QR_light.png"
+    },
+    "dark": {
+        "navTextStyle": "white",
+        "windowBgColor": "#121212",
+        "bgTextStyle": "light",
+        "tabFontColor": "#777777",
+        "tabSelectedColor": "#07C160",
+        "tabBgColor": "#1F1F1F",
+        "tabBorderStyle": "black",
+        "iconActivity": "images/tabs/activity_dark.png",
+        "iconActivitySelected": "images/tabs/activity_active.png",
+        "iconLadder": "images/tabs/heavenly_dark.png",
+        "iconLadderSelected": "images/tabs/heavenly_active.png",
+        "iconProfile": "images/tabs/profile-dark.png",
+        "iconProfileSelected": "images/tabs/profile-active.png",
+        "iconQr": "/images/profile/QR_dark.png"
+    }
+}

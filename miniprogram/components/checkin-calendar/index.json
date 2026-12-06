@@ -1,0 +1,6 @@
+{
+    "component": true,
+    "usingComponents": {
+        "star-loading": "/components/star-loading/index"
+    }
+}

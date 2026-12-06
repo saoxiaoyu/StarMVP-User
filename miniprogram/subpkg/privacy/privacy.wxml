@@ -1,0 +1,32 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <view class="nav-back" bindtap="onNavBack" hover-class="nav-back-hover">
+        <image class="nav-cancel-icon nav-cancel-light" src="/images/profile/canceltab_light.png"></image>
+        <image class="nav-cancel-icon nav-cancel-dark" src="/images/profile/canceltab_dark.png"></image>
+      </view>
+      <text class="nav-title nav-title-with-back">隐私保护指引</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y type="custom" class="main-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="doc-wrapper">
+      <view class="glass-card doc-card">
+        <view class="doc-header">
+          <view class="doc-title">隐私保护指引</view>
+          <view class="doc-divider"></view>
+        </view>
+        <view class="doc-body">
+          <view class="doc-section">
+            <view class="section-title">隐私保护指引（示例）</view>
+            <view class="section-content">
+              <view class="doc-para">当前使用开源示例页面。部署者应在发布前填写实际收集的信息、用途、保存与展示范围，以及联系和删除方式，并同步配置微信公众平台的隐私保护指引。</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

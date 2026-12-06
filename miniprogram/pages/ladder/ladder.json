@@ -1,0 +1,10 @@
+{
+    "navigationStyle": "custom",
+    "backgroundColor": "@windowBgColor",
+    "backgroundTextStyle": "@bgTextStyle",
+    "initialRenderingCache": "static",
+    "usingComponents": {
+        "privacy-popup": "/components/privacy-popup/privacy-popup",
+        "star-loading": "/components/star-loading/index"
+    }
+}

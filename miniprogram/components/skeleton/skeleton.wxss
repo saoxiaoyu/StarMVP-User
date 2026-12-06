@@ -1,0 +1,46 @@
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.sk {
+  background-color: rgba(0, 0, 0, 0.06);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: 12rpx;
+}
+
+.sk-circle {
+  border-radius: 50%;
+}
+
+.sk-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.sk-text {
+  height: 28rpx;
+}
+
+.sk-text-sm {
+  height: 22rpx;
+}
+
+.sk-text-lg {
+  height: 36rpx;
+}
+
+.sk-fade-exit {
+  animation: sk-fade-out 0.3s ease forwards;
+}
+
+@keyframes sk-fade-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .sk {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}

@@ -1,0 +1,3 @@
+<image class="star-loading {{active && visible ? 'star-loading-spinning' : ''}}"
+  src="/images/tianti/loading.png" mode="aspectFit"
+  style="{{'width: ' + size + 'rpx; height: ' + size + 'rpx;'}}" aria-hidden="true" />

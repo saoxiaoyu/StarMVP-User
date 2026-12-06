@@ -1,0 +1,100 @@
+<view class="page-root">
+  <view class="mesh-bg"></view>
+
+  <view class="custom-nav" style="{{'padding-top: ' + (statusBarHeight || 20) + 'px;'}}">
+    <view class="custom-nav-content" style="{{'height: ' + (navBarHeight || 44) + 'px;'}}">
+      <view class="nav-back" bindtap="onNavBack" hover-class="nav-back-hover">
+        <image class="nav-cancel-icon" src="{{theme === 'dark' ? '/images/profile/canceltab_dark.png' : '/images/profile/canceltab_light.png'}}" data-resource="nav" bindload="onInitialImageReady" binderror="onInitialImageError"></image>
+      </view>
+      <text class="nav-title nav-title-with-back">身份绑定</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y type="custom" class="main-scroll" show-scrollbar="{{false}}">
+    <view class="content-wrapper">
+      <view class="header-section">
+        <view class="title-wrap">
+          <text class="title">身份验证</text>
+          <view class="title-underline"></view>
+        </view>
+        <text class="subtitle">请输入教育邮箱以完成星管家身份绑定</text>
+      </view>
+
+      <view class="glass-card">
+        <view class="avatar-section">
+          <button class="avatar-wrapper pulse-ring" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image class="avatar" src="{{avatarUrl || '/images/zhanwei.png'}}" mode="aspectFill" webp="{{true}}" fade-in data-resource="avatar" bindload="onInitialImageReady" binderror="onInitialImageError"></image>
+            <view class="avatar-edit-badge">
+              <view class="camera-icon"></view>
+            </view>
+          </button>
+          <view class="avatar-text">点击获取微信头像</view>
+        </view>
+
+        <view class="form-container">
+          <view class="modern-input-group">
+            <text class="modern-label">微信昵称</text>
+            <view class="modern-input-box nickname-box">
+              <input type="nickname" class="modern-input nickname-input {{nickname ? 'is-disabled' : ''}}"
+                     placeholder="点击获取微信昵称"
+                     placeholder-class="modern-ph"
+                     value="{{nickname}}"
+                     disabled="{{!!nickname}}"
+                     bindinput="onNicknameInput"
+                     bindblur="onNicknameBlur" />
+              <view class="nickname-reset" wx:if="{{nickname}}" catchtap="onResetNickname">重新获取</view>
+            </view>
+          </view>
+
+          <view class="modern-input-group">
+            <text class="modern-label">教育邮箱</text>
+            <view class="modern-input-box">
+              <input class="modern-input" placeholder="{{emailPlaceholder}}" placeholder-class="modern-ph" value="{{email}}" bindinput="onInputEmail" />
+            </view>
+          </view>
+
+          <view class="modern-input-group" wx:if="{{requireManualStudentId}}">
+            <text class="modern-label" style="color: #FF8C00;">真实学号 (必填)</text>
+            <view class="modern-input-box" style="border: 1px solid rgba(255,140,0,0.3);">
+              <input class="modern-input" type="number" placeholder="邮箱非数字前缀，补充10位学号" placeholder-class="modern-ph" value="{{manualStudentId}}" bindinput="onInputManualStudentId" />
+            </view>
+          </view>
+
+          <view class="modern-input-group">
+            <text class="modern-label">验证码</text>
+            <view class="modern-input-box" style="padding-right: 16rpx;">
+              <input class="modern-input" type="number" placeholder="输入6位验证码" placeholder-class="modern-ph" value="{{code}}" bindinput="onInputCode" />
+              <view class="send-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="sendVerifyCode">
+                {{countdown > 0 ? countdown + 's' : '发送验证码'}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="agreement-wrapper">
+          <view class="checkbox-container" catchtap="onAgreementBoxTap">
+            <checkbox-group bindchange="onAgreementChange">
+              <label class="custom-checkbox">
+                <checkbox value="agreed" checked="{{isAgreed}}" color="#07C160" style="transform:scale(0.8);" />
+                <view class="checkbox-text">我已阅读并同意</view>
+              </label>
+            </checkbox-group>
+          </view>
+          <view class="links-row">
+            <text class="link-text" bindtap="goToUserAgreement">《用户服务协议》</text>
+            <text class="link-divider">与</text>
+            <text class="link-text" bindtap="goToPrivacyPolicy">《隐私保护指引》</text>
+          </view>
+        </view>
+
+        <button class="premium-submit-btn {{isSubmitting ? 'loading is-disabled' : ''}}" hover-class="btn-pressed" bindtap="submitProfile" disabled="{{isSubmitting}}">
+          <text class="btn-text">{{isSubmitting ? '验证中...' : '登录 / 注册'}}</text>
+          <view class="btn-shine"></view>
+        </button>
+        <button wx:if="{{tutorialVisible}}" class="tutorial-button" bindtap="onViewEmailTutorial" hover-class="btn-pressed">{{tutorialLabel}}</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <privacy-popup id="privacy-popup" desc="在使用本小程序前，请仔细阅读并同意我们的隐私保护指引。点击同意后，我们将获取您的微信头像（用于个人中心及排行展示）和微信昵称（用于社区交互及身份识别）以提供服务。"></privacy-popup>
+</view>

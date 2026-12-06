@@ -1,0 +1,17 @@
+<view class="activity-card glass-card {{status === 'ended' ? 'ended' : ''}}" hover-class="card--active" hover-stay-time="100" bindtap="onTap">
+  <view class="cover-container">
+    <image class="cover-img" src="{{item.imgUrl || '/images/zhanwei.png'}}" mode="aspectFill" lazy-load="true" webp="{{true}}" fade-in binderror="onImgError"></image>
+    <view class="cover-gradient-right"></view>
+    <view class="cover-gradient-bottom"></view>
+    <view class="type-tag" style="background-color: {{item.activityTypeColor || '#5B6AF5'}}">{{item.activityType || '活动'}}</view>
+    <view class="status-pill status-pill-{{status}}" style="color: {{statusColor}}; border-color: {{statusColor}};">{{statusText}}</view>
+    <view class="info-overlay">
+      <text class="title">{{item.title}}</text>
+      <view class="meta-row">
+        <text class="meta-date">{{parsedDate}}</text>
+        <text class="meta-dot" wx:if="{{item.location}}">·</text>
+        <text class="meta-location">{{item.location}}</text>
+      </view>
+    </view>
+  </view>
+</view>

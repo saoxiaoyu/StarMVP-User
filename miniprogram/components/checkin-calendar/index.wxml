@@ -1,0 +1,46 @@
+<view class="calendar-card glass-card">
+  <view class="cal-header">
+    <view class="cal-nav {{canGoPrev ? '' : 'cal-nav-disabled'}}" bindtap="onPrevMonth" hover-class="{{canGoPrev ? 'cal-nav-active' : ''}}">‹</view>
+    <text class="cal-month-label">{{monthLabel}}</text>
+    <view class="cal-nav {{canGoNext ? '' : 'cal-nav-disabled'}}" bindtap="onNextMonth" hover-class="{{canGoNext ? 'cal-nav-active' : ''}}">›</view>
+    <view class="cal-fold-btn" bindtap="toggleCollapse" hover-class="btn-hover">
+      <text>{{collapsed ? '展开' : '收起'}}</text>
+      <text class="cal-fold-arrow {{collapsed ? 'collapsed' : ''}}">‹</text>
+    </view>
+  </view>
+
+  <view class="cal-body {{collapsed ? 'cal-body-collapsed' : ''}}">
+    <view class="cal-weekdays">
+      <text class="cal-weekday">日</text>
+      <text class="cal-weekday">一</text>
+      <text class="cal-weekday">二</text>
+      <text class="cal-weekday">三</text>
+      <text class="cal-weekday">四</text>
+      <text class="cal-weekday">五</text>
+      <text class="cal-weekday">六</text>
+    </view>
+
+    <view class="cal-loading" wx:if="{{loading}}">
+      <star-loading size="{{48}}" active="{{!collapsed}}" /><text class="cal-loading-text">正在同步星历</text>
+    </view>
+
+    <view class="cal-grid" wx:else>
+      <view class="cal-week" wx:for="{{weeks}}" wx:key="index">
+        <view class="cal-day {{cell.isEmpty ? 'empty' : ''}} {{cell.isCheckin ? 'checked' : ''}} {{cell.isToday ? 'today' : ''}}"
+              wx:for="{{item}}" wx:for-item="cell" wx:for-index="ci" wx:key="ci">
+          <text class="cal-day-text" wx:if="{{!cell.isEmpty}}">{{cell.day}}</text>
+          <view class="cal-dot" wx:if="{{cell.isCheckin}}"></view>
+          <view class="cal-day-unchecked-dot" wx:if="{{cell.isToday && !cell.isCheckin}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cal-milestone" wx:if="{{milestoneText && !loading && !error}}">
+      <text class="cal-milestone-text">{{milestoneText}}</text>
+    </view>
+  </view>
+
+  <view class="cal-stats" wx:if="{{!loading && !error}}">
+    <text class="cal-stats-text">本月签到 {{checkinDays.length}} 天</text>
+  </view>
+</view>

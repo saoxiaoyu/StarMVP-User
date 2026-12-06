@@ -1,0 +1,30 @@
+<view class="privacy-mask" wx:if="{{innerShow}}" catchtouchmove="noop" catchtap="noop">
+  <view class="privacy-dialog">
+    <view class="privacy-header">
+      <view class="privacy-icon-wrap">
+        <text class="privacy-icon">🔒</text>
+      </view>
+      <view class="privacy-title">{{title || '用户隐私保护提示'}}</view>
+    </view>
+
+    <scroll-view class="privacy-body" scroll-y show-scrollbar="{{false}}">
+      <view class="privacy-copy">
+        <text class="privacy-text" wx:if="{{!desc}}">在使用本功能前，请您先阅读并同意<text class="privacy-link" bindtap="openPrivacyContract">{{privacyContractName || '《用户隐私保护指引》'}}</text>。当您点击“同意授权”后，小程序将依据指引获取相关信息以提供相应服务。</text>
+        <text class="privacy-text" wx:else>{{desc}} 请阅读<text class="privacy-link" bindtap="openPrivacyContract">{{privacyContractName || '《用户隐私保护指引》'}}</text>了解详情。</text>
+      </view>
+    </scroll-view>
+
+    <view class="privacy-footer">
+      <button class="privacy-btn privacy-btn-cancel" bindtap="handleDisagree" hover-class="btn-hover">拒绝</button>
+      <button
+        class="privacy-btn privacy-btn-confirm"
+        id="agree-btn"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="handleAgree"
+        hover-class="btn-hover"
+      >
+        同意授权
+      </button>
+    </view>
+  </view>
+</view>

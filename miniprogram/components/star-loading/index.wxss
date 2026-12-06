@@ -1,0 +1,13 @@
+.star-loading {
+  display: block;
+  flex-shrink: 0;
+}
+
+.star-loading-spinning {
+  animation: starLoadingSpin 2.4s linear infinite;
+}
+
+@keyframes starLoadingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
